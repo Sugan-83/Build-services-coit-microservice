@@ -1,0 +1,39 @@
+pipeline{
+    agent any
+    stages{
+        stage("Build"){
+            steps{
+                sh 'cd coit-frontend && docker build -t amol1996/coit-backend1-48843:v1 -f Dockerfile-multistage .'
+            }
+        }
+        stage("Docker Push"){
+            steps{
+                sh 'docker push amol1996/coit-backend1-48843:v1'
+                // sh "sudo apt-update && sudo apt-get install -y apache2"
+            }
+        }
+        // stage("Deploy"){
+        //     steps{
+        //         sh "cd coit-frontend && cp build/* /var/www/html/"
+        //     }
+        // }
+        
+    }
+   // post{
+        // success{
+        //     archiveArtifacts artifacts: '**/build', followSymlinks: false
+        // }
+        // failure{
+        //     emailext body: '''Jenkins has failed to build the Job. Please find the information below.
+
+        //                     Name of the Job: ${JOB_NAME}
+        //                     Build that failed: ${BUILD_NUMBER}
+
+        //                     Please check the logs at ${BUILD_URL}
+
+
+        //                     Thanks
+        //                     Jenkins''', subject: 'Failed ${JOB_NAME}', to: 'basil@coit.io'
+        // }
+   // }
+}
