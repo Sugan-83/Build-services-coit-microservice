@@ -47,7 +47,7 @@
 		<repository>
 			<id>coit-backend1-releas</id>
 			<name>demo-app-maven-repo</name>
-			<url>http://43.205.228.45:8081/repository/demo-app-maven-repo/</url>
+			<url>http://13.234.119.100:8081/repository/demo-app-maven-repo/</url>
 		</repository>
 <!-- 		<snapshotRepository>
 			<id>coit-backend1-snapshot</id>
